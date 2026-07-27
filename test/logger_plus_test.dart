@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:xlogger/xlogger.dart';
+import 'package:logger_plus/logger_plus.dart';
 
 void main() {
   test(
     'fileEnabled writes raw messages into one suffix file per window',
     () async {
-      final dir = await Directory.systemTemp.createTemp('xlogger_test_');
+      final dir = await Directory.systemTemp.createTemp('logger_plus_test_');
       addTearDown(() async {
         if (await dir.exists()) {
           await dir.delete(recursive: true);
@@ -33,7 +33,7 @@ void main() {
       expect(files.single.path, contains('test.app_cache_'));
 
       final content = await files.single.readAsString();
-      expect(content, contains('xlogger file path:'));
+      expect(content, contains('logger_plus file path:'));
       expect(content, contains('first raw message'));
       expect(content, contains('second raw message'));
       expect(content, isNot(contains('┌')));
@@ -41,7 +41,7 @@ void main() {
   );
 
   test('missing suffix writes to default suffix', () async {
-    final dir = await Directory.systemTemp.createTemp('xlogger_default_');
+    final dir = await Directory.systemTemp.createTemp('logger_plus_default_');
     addTearDown(() async {
       if (await dir.exists()) {
         await dir.delete(recursive: true);
@@ -67,7 +67,7 @@ void main() {
   });
 
   test('enabled false short-circuits file output', () async {
-    final dir = await Directory.systemTemp.createTemp('xlogger_disabled_');
+    final dir = await Directory.systemTemp.createTemp('logger_plus_disabled_');
     addTearDown(() async {
       if (await dir.exists()) {
         await dir.delete(recursive: true);

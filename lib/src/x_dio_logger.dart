@@ -11,7 +11,7 @@ class XLogDioInterceptor extends Interceptor {
   final XLoggerFacade _xlog;
   final XLoggerConfig _config;
 
-  static const _startedAtKey = 'xlogger_started_at';
+  static const _startedAtKey = 'logger_plus_started_at';
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {

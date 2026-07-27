@@ -1,4 +1,4 @@
-name: xlogger
+name: logger_plus
 description: "A reusable Flutter logger with PrettyPrinter console output, optional rolling file logs, and Dio request logging."
 version: 0.1.0
 repository: https://github.com/jimlonger/x_logger
