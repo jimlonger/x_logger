@@ -6,4 +6,6 @@ web/
 windows/
 .dart_tool/
 .idea/
+build/
+docs/
 *.iml
