@@ -82,7 +82,7 @@ class XLogFileWriter {
     _activeFiles[suffix] = next;
     _onPathCreated(file.path, suffix);
     await file.writeAsString(
-      '[${now.toIso8601String()}] [INFO] [$suffix] logger_plus file path: ${file.path}\n',
+      '[${now.toIso8601String()}] [INFO] [$suffix] x_logger_plus file path: ${file.path}\n',
       mode: FileMode.append,
       flush: _config.fileFlush,
     );

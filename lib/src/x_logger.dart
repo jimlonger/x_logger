@@ -40,7 +40,7 @@ class XLoggerFacade {
             config: config,
             onPathCreated: (path, suffix) {
               if (!_config.enabled) return;
-              _logger.i('logger_plus file path: $path');
+              _logger.i('x_logger_plus file path: $path');
             },
           )
         : null;

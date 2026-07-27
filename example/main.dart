@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:logger_plus/logger_plus.dart';
+import 'package:x_logger_plus/x_logger_plus.dart';
 
 void main() async {
   XLogger.config(
@@ -10,7 +10,7 @@ void main() async {
     ),
   );
 
-  xlog.i('logger_plus example started');
+  xlog.i('x_logger_plus example started');
   xlog.d('Cache hit', tag: 'Example', suffix: 'cache');
 
   final dio = Dio();

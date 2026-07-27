@@ -1,8 +1,8 @@
-# logger_plus 需求文档
+# x_logger_plus 需求文档
 
 ## 1. 背景
 
-`logger_plus` 计划作为一个可发布到 pub.dev 的可复用 Flutter package，结合两个成熟日志库的能力：
+`x_logger_plus` 计划作为一个可发布到 pub.dev 的可复用 Flutter package，结合两个成熟日志库的能力：
 
 - `logger`：由 SourceHorizon 维护，用于应用级日志输出。
 - `pretty_dio_logger`：由 Milad-Akarie 维护，本项目参考其可读输出风格，但不直接依赖其拦截器实现。
@@ -58,7 +58,7 @@
 - 支持 String、object、map、list、error、stack trace 等输入。
 - 可选文件输出，所有已打印日志都可以写入文件。
 
-超长日志不能退化为裸 `print`。当日志长度超过平台控制台单行限制或配置的最大宽度时，`logger_plus` 必须将日志拆成安全片段，并继续通过配置好的 `logger` 实例输出，确保视觉样式一致。
+超长日志不能退化为裸 `print`。当日志长度超过平台控制台单行限制或配置的最大宽度时，`x_logger_plus` 必须将日志拆成安全片段，并继续通过配置好的 `logger` 实例输出，确保视觉样式一致。
 
 Printer 配置规则：
 
@@ -183,7 +183,7 @@ xlog.attachDio(dio);
 dio.interceptors.add(xlog.dioInterceptor());
 ```
 
-Dio 集成由 `logger_plus` 自己实现 Dio 拦截器，并匹配 `pretty_dio_logger` 的可读输出风格。`logger_plus` 必须控制最终打印路径，确保请求和响应日志仍然通过统一的 `logger` 样式输出。
+Dio 集成由 `x_logger_plus` 自己实现 Dio 拦截器，并匹配 `pretty_dio_logger` 的可读输出风格。`x_logger_plus` 必须控制最终打印路径，确保请求和响应日志仍然通过统一的 `logger` 样式输出。
 
 每个 Dio 调用最多产生两次日志事件：
 
@@ -237,9 +237,9 @@ Dio 集成由 `logger_plus` 自己实现 Dio 拦截器，并匹配 `pretty_dio_l
 
 ### 5.4 敏感数据
 
-`logger_plus` 不内置敏感字段脱敏逻辑。调用方传入什么内容，`logger_plus` 就按配置输出什么内容，包括 headers、query、body、error、stack trace 和文件日志原始消息。
+`x_logger_plus` 不内置敏感字段脱敏逻辑。调用方传入什么内容，`x_logger_plus` 就按配置输出什么内容，包括 headers、query、body、error、stack trace 和文件日志原始消息。
 
-如果调用方需要隐藏 token、password、cookie、手机号、邮箱或其他敏感数据，必须在调用 `xlog` 或发起 Dio 请求前自行处理。`logger_plus` 不修改、不隐藏、不替换调用方传入的内容。
+如果调用方需要隐藏 token、password、cookie、手机号、邮箱或其他敏感数据，必须在调用 `xlog` 或发起 Dio 请求前自行处理。`x_logger_plus` 不修改、不隐藏、不替换调用方传入的内容。
 
 ### 5.5 日志过滤
 
@@ -350,7 +350,7 @@ XLogger.config(
 {appIdentifier}_{suffix}_yyyyMMddHHmmss*.txt
 ```
 
-这可以保持 `logger_plus` 与现有 `baby_heart_android` 日志导出页面逻辑兼容，同时允许应用后续替换为包内提供的原始元数据能力。
+这可以保持 `x_logger_plus` 与现有 `baby_heart_android` 日志导出页面逻辑兼容，同时允许应用后续替换为包内提供的原始元数据能力。
 
 ## 6. 预期公共 API
 
@@ -386,7 +386,7 @@ final folder = await xlog.logFolderPath();
 
 实现应拆分为小文件：
 
-- `logger_plus.dart`：公共导出。
+- `x_logger_plus.dart`：公共导出。
 - `src/x_logger.dart`：主 facade、全局 `xlog` 对象和唯一主 API。
 - `src/x_logger_config.dart`：配置模型。
 - `src/x_log_formatter.dart`：超长日志拆分和对象格式化。
@@ -399,13 +399,13 @@ final folder = await xlog.logFolderPath();
 Dio 网络日志依赖 `dio`。
 `pretty_dio_logger` 只作为输出风格参考，不作为必需运行时依赖。
 
-文件日志采用 `logger_plus` 旁路写入方案，不使用 `logger` 的 `LogOutput` 保存文件。控制台输出走 `logger` + PrettyPrinter，文件输出由 `src/x_log_file_writer.dart` 保存精确原始消息。推荐链路：
+文件日志采用 `x_logger_plus` 旁路写入方案，不使用 `logger` 的 `LogOutput` 保存文件。控制台输出走 `logger` + PrettyPrinter，文件输出由 `src/x_log_file_writer.dart` 保存精确原始消息。推荐链路：
 
 ```text
 xlog.d(msg, suffix)
  -> enabled 判断
  -> 控制台：logger + PrettyPrinter
- -> 文件：logger_plus 按 suffix / 滚动窗口旁路写入原始 msg
+ -> 文件：x_logger_plus 按 suffix / 滚动窗口旁路写入原始 msg
 ```
 
 ## 8. 依赖

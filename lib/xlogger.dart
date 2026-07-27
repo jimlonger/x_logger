@@ -1,3 +1,3 @@
 library;
 
-export 'logger_plus.dart';
+export 'x_logger_plus.dart';
