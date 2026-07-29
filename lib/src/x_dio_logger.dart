@@ -56,9 +56,7 @@ class XLogDioInterceptor extends Interceptor {
         ..writeln('Headers:')
         ..writeln(_formatMap(options.headers));
     }
-    buffer
-      ..writeln('Query:')
-      ..writeln(_formatMap(options.queryParameters));
+    buffer.writeln('Query: ${_formatQuery(options.queryParameters)}');
     if (options.extra.isNotEmpty) {
       buffer
         ..writeln('Extra:')
@@ -165,6 +163,17 @@ class XLogDioInterceptor extends Interceptor {
     return map.entries
         .map((entry) => '${entry.key}: ${entry.value}')
         .join('\n');
+  }
+
+  String _formatQuery(Map<dynamic, dynamic> queryParameters) {
+    if (queryParameters.isEmpty) return '{}';
+    return queryParameters.entries
+        .map(
+          (entry) =>
+              '${Uri.encodeQueryComponent(entry.key.toString())}='
+              '${Uri.encodeQueryComponent(entry.value.toString())}',
+        )
+        .join('&');
   }
 
   String _formatData(Object? data) {

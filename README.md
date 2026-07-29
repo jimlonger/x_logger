@@ -17,7 +17,7 @@ xlog.i('App started');
 开启文件日志：
 
 ```dart
-XLogger.config(
+XLogger.init(
   const XLoggerConfig(
     enabled: true,
     fileEnabled: true,

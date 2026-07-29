@@ -77,6 +77,8 @@ class XLoggerConfig {
     return PrettyPrinter(
       methodCount: methodCount,
       errorMethodCount: errorMethodCount,
+      printEmojis: false,
+      colors: false,
     );
   }
 }
