@@ -1,3 +1,8 @@
+## Unreleased
+
+- Added configurable base directories for file logs.
+- Android now defaults to the path_provider cache directory without forcing path rewrites.
+
 ## 0.1.1
 
 - Added on-demand rolling file reuse across app restarts and `XLogger.init` calls.

@@ -5,6 +5,13 @@ import 'package:x_logger_plus/src/x_logger_engine.dart' as logger;
 import 'package:x_logger_plus/x_logger_plus.dart';
 
 void main() {
+  test('Android defaults to the path_provider cache directory', () {
+    expect(
+      const XLoggerConfig().androidFileBaseDirectory,
+      XLogBaseDirectory.cache,
+    );
+  });
+
   test(
     'init does not create files until the first accepted log write',
     () async {

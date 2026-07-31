@@ -28,6 +28,19 @@ XLogger.init(
 xlog.d('Cache hit', tag: 'UserRepository', suffix: 'cache');
 ```
 
+Android 默认通过 `path_provider.getTemporaryDirectory()` 写入应用私有 cache
+目录下的 `logs`，不会将路径强制改写成 `/data/data/<package>`。
+如需改为 documents 目录，可配置：
+
+```dart
+XLogger.init(
+  const XLoggerConfig(
+    fileEnabled: true,
+    androidFileBaseDirectory: XLogBaseDirectory.documents,
+  ),
+);
+```
+
 当前日志目录：
 
 ```dart

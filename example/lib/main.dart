@@ -30,7 +30,7 @@ class LogTestPage extends StatefulWidget {
 }
 
 class _LogTestPageState extends State<LogTestPage> {
-  static const _appIdentifier = 'com.example.xloggerExample';
+  static const _appIdentifier = 'com.example.xlogger_example';
   double _rollingMinutes = 30;
   String _folder = 'Not resolved';
   String _status = 'Ready';
@@ -44,7 +44,13 @@ class _LogTestPageState extends State<LogTestPage> {
   }
 
   void _initLogger() {
-    XLogger.init(XLoggerConfig(enabled: true, fileEnabled: true));
+    XLogger.init(
+      const XLoggerConfig(
+        enabled: true,
+        fileEnabled: true,
+        fileAppIdentifier: _appIdentifier,
+      ),
+    );
     setState(() {
       _status = 'Initialized: ${_rollingMinutes.round()} minute rolling window';
       _events.insert(0, 'XLogger.init');

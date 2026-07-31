@@ -30,6 +30,12 @@ class XLogDirectory {
     if (configured != null && configured.isNotEmpty) {
       return _sanitizeSegment(configured);
     }
+    if (Platform.isAndroid) {
+      final packageName = await _androidPackageNameFromBaseDirectory();
+      if (packageName != null && packageName.isNotEmpty) {
+        return _sanitizeSegment(packageName);
+      }
+    }
     final executable = Platform.resolvedExecutable;
     return _sanitizeSegment(
       executable.isNotEmpty
@@ -41,12 +47,7 @@ class XLogDirectory {
   Future<Directory> _directoryFromConfiguredValue(String value) async {
     final dir = XLogPath.isAbsolute(value)
         ? Directory(value)
-        : Directory(
-            XLogPath.join(
-              (await getApplicationDocumentsDirectory()).path,
-              value,
-            ),
-          );
+        : Directory(XLogPath.join((await _resolveBaseDirectory()).path, value));
     if (!await dir.exists()) {
       await dir.create(recursive: true);
     }
@@ -80,6 +81,37 @@ class XLogDirectory {
     if (Platform.isLinux) return XLogPlatform.linux;
     if (Platform.isFuchsia) return XLogPlatform.fuchsia;
     return XLogPlatform.unknown;
+  }
+
+  Future<String?> _androidPackageNameFromBaseDirectory() async {
+    final basePath = (await _resolveBaseDirectory()).path;
+    final appRoot = XLogPath.dirname(basePath);
+    final packageName = XLogPath.basename(appRoot);
+    return packageName.isEmpty ? null : packageName;
+  }
+
+  Future<Directory> _resolveBaseDirectory() {
+    return switch (_baseDirectoryForCurrentPlatform()) {
+      XLogBaseDirectory.cache => getTemporaryDirectory(),
+      XLogBaseDirectory.support => getApplicationSupportDirectory(),
+      XLogBaseDirectory.documents => getApplicationDocumentsDirectory(),
+    };
+  }
+
+  XLogBaseDirectory _baseDirectoryForCurrentPlatform() {
+    return switch (_currentPlatform()) {
+      XLogPlatform.android =>
+        config.androidFileBaseDirectory ?? config.fileBaseDirectory,
+      XLogPlatform.ios =>
+        config.iosFileBaseDirectory ?? config.fileBaseDirectory,
+      XLogPlatform.macos =>
+        config.macosFileBaseDirectory ?? config.fileBaseDirectory,
+      XLogPlatform.windows =>
+        config.windowsFileBaseDirectory ?? config.fileBaseDirectory,
+      XLogPlatform.linux =>
+        config.linuxFileBaseDirectory ?? config.fileBaseDirectory,
+      _ => config.fileBaseDirectory,
+    };
   }
 
   String _sanitizeSegment(String value) {

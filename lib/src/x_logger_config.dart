@@ -2,6 +2,8 @@ import 'x_logger_engine.dart';
 
 enum XLogPlatform { android, ios, macos, windows, linux, web, fuchsia, unknown }
 
+enum XLogBaseDirectory { documents, support, cache }
+
 class XLoggerConfig {
   const XLoggerConfig({
     this.enabled = true,
@@ -12,6 +14,12 @@ class XLoggerConfig {
     this.maxChunkLength = 800,
     this.fileEnabled = false,
     this.fileDirectory,
+    this.fileBaseDirectory = XLogBaseDirectory.documents,
+    this.androidFileBaseDirectory = XLogBaseDirectory.cache,
+    this.iosFileBaseDirectory,
+    this.macosFileBaseDirectory,
+    this.windowsFileBaseDirectory,
+    this.linuxFileBaseDirectory,
     this.platformLogDirectories = const {},
     this.androidLogFolder,
     this.iosLogFolder,
@@ -46,6 +54,12 @@ class XLoggerConfig {
   final int maxChunkLength;
   final bool fileEnabled;
   final String? fileDirectory;
+  final XLogBaseDirectory fileBaseDirectory;
+  final XLogBaseDirectory? androidFileBaseDirectory;
+  final XLogBaseDirectory? iosFileBaseDirectory;
+  final XLogBaseDirectory? macosFileBaseDirectory;
+  final XLogBaseDirectory? windowsFileBaseDirectory;
+  final XLogBaseDirectory? linuxFileBaseDirectory;
   final Map<XLogPlatform, String> platformLogDirectories;
   final String? androidLogFolder;
   final String? iosLogFolder;

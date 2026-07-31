@@ -32,4 +32,10 @@ class XLogPath {
     final extension = name.lastIndexOf('.');
     return extension > 0 ? name.substring(0, extension) : name;
   }
+
+  static String dirname(String value) {
+    final trimmed = value.replaceFirst(RegExp(r'[\\/]+$'), '');
+    final separator = trimmed.lastIndexOf(RegExp(r'[\\/]'));
+    return separator == -1 ? '' : trimmed.substring(0, separator);
+  }
 }
