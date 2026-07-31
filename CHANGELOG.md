@@ -1,4 +1,4 @@
-## Unreleased
+## 0.1.2
 
 - Added configurable base directories for file logs.
 - Android now defaults to the path_provider cache directory without forcing path rewrites.

@@ -1,6 +1,6 @@
 name: x_logger_plus
 description: "A reusable Flutter logger with PrettyPrinter console output and optional rolling file logs."
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/jimlonger/x_logger
 issue_tracker: https://github.com/jimlonger/x_logger/issues
 
