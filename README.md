@@ -1,6 +1,6 @@
 # x_logger_plus
 
-`x_logger_plus` 是一个计划发布到 pub.dev 的可复用 Flutter 日志 package，提供基于 `logger` 的应用日志能力，以及可选的 Dio 网络日志接入能力。
+`x_logger_plus` 是一个计划发布到 pub.dev 的可复用 Flutter 日志 package，提供内置的应用日志能力和可选的文件日志。
 
 初始实现需求见 [doc/requirements.md](doc/requirements.md)。
 
@@ -26,12 +26,6 @@ XLogger.init(
 );
 
 xlog.d('Cache hit', tag: 'UserRepository', suffix: 'cache');
-```
-
-Dio 接入：
-
-```dart
-xlog.attachDio(dio);
 ```
 
 当前日志目录：

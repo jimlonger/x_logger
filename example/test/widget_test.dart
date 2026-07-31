@@ -10,6 +10,5 @@ void main() {
     expect(find.text('写入 cache'), findsOneWidget);
     expect(find.text('写入 default'), findsOneWidget);
     expect(find.text('模拟重启后初始化'), findsOneWidget);
-    expect(find.text('检测 Dio 请求'), findsOneWidget);
   });
 }

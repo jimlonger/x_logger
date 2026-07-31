@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:logger/logger.dart' as logger;
+import 'package:x_logger_plus/src/x_logger_engine.dart' as logger;
 import 'package:x_logger_plus/x_logger_plus.dart';
 
 void main() {
@@ -144,104 +144,6 @@ void main() {
     final files = dir.listSync().whereType<File>().toList();
     expect(files, hasLength(1));
     expect(files.single.path, contains('test.app_app_'));
-  });
-
-  test(
-    'Dio logs use a separate file with a divider before each network record',
-    () async {
-      final dir = await Directory.systemTemp.createTemp('x_logger_plus_dio_');
-      addTearDown(() async {
-        if (await dir.exists()) {
-          await dir.delete(recursive: true);
-        }
-        XLogger.init(const XLoggerConfig());
-      });
-
-      XLogger.init(
-        XLoggerConfig(
-          fileEnabled: true,
-          fileDirectory: dir.path,
-          fileAppIdentifier: 'test.app',
-        ),
-      );
-
-      xlog.logNetworkRequest('*** Request ***\nGET https://example.test');
-      xlog.i('application message');
-      await Future<void>.delayed(const Duration(milliseconds: 150));
-
-      final names = dir
-          .listSync()
-          .whereType<File>()
-          .map((file) => file.uri.pathSegments.last)
-          .toList();
-      expect(names, hasLength(2));
-      expect(names.any((name) => name.contains('test.app_dio_')), isTrue);
-      expect(names.any((name) => name.contains('test.app_default_')), isTrue);
-
-      final dioFile = dir.listSync().whereType<File>().singleWhere(
-        (file) => file.path.contains('test.app_dio_'),
-      );
-      final content = await dioFile.readAsString();
-      expect(content, startsWith('====================\n'));
-      expect(content, contains('*** Request ***'));
-      expect(content, contains('GET https://example.test'));
-      expect(content, isNot(contains('#0')));
-    },
-  );
-
-  test(
-    'Dio response remains one console event and is written as a full record',
-    () async {
-      final dir = await Directory.systemTemp.createTemp(
-        'x_logger_plus_dio_body_',
-      );
-      final output = _CapturingLogOutput();
-      addTearDown(() async {
-        if (await dir.exists()) {
-          await dir.delete(recursive: true);
-        }
-        XLogger.init(const XLoggerConfig());
-      });
-
-      XLogger.init(
-        XLoggerConfig(
-          fileEnabled: true,
-          fileDirectory: dir.path,
-          fileAppIdentifier: 'test.app',
-          maxChunkLength: 10,
-          output: output,
-        ),
-      );
-
-      xlog.logNetworkResponse(
-        '*** Response ***\nHeaders:\nx-trace: abc\nBody:\n{"id": 1}',
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 150));
-
-      expect(output.events, hasLength(1));
-      final dioFile = dir.listSync().whereType<File>().single;
-      final content = await dioFile.readAsString();
-      expect(content, startsWith('====================\n'));
-      expect(content, contains('x-trace: abc'));
-      expect(content, contains('{"id": 1}'));
-    },
-  );
-
-  test('Dio error does not print error details or stack frames', () {
-    final output = _CapturingLogOutput();
-    XLogger.init(XLoggerConfig(errorMethodCount: 12, output: output));
-    addTearDown(() => XLogger.init(const XLoggerConfig()));
-
-    xlog.logNetworkResponse(
-      '*** Dio Error ***\nType: connectionTimeout\nMessage: timeout',
-      error: StateError('timeout'),
-      stackTrace: StackTrace.current,
-    );
-
-    expect(output.events, hasLength(1));
-    expect(output.lines, contains(contains('*** Dio Error ***')));
-    expect(output.lines, isNot(contains(contains('Bad state: timeout'))));
-    expect(output.lines, isNot(contains(contains('#0'))));
   });
 
   test(

@@ -33,7 +33,6 @@ dependencies:
 
   x_logger_plus:
     path: ../
-  dio: ^5.9.0
 
 dev_dependencies:
   flutter_test:

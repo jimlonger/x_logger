@@ -1,4 +1,4 @@
-import 'package:logger/logger.dart';
+import 'x_logger_engine.dart';
 
 enum XLogPlatform { android, ios, macos, windows, linux, web, fuchsia, unknown }
 

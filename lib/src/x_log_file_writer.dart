@@ -1,9 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:path/path.dart' as p;
-
 import 'x_log_directory.dart';
+import 'x_log_path.dart';
 import 'x_logger_config.dart';
 
 typedef XLogDirectoryResolved = void Function(String path);
@@ -88,7 +87,7 @@ class XLogFileWriter {
     }
 
     final file = File(
-      p.join(root.path, '${appId}_${suffix}_${_fileTimestamp(now)}.txt'),
+      XLogPath.join(root.path, '${appId}_${suffix}_${_fileTimestamp(now)}.txt'),
     );
     if (!await file.exists()) {
       await file.create(recursive: true);
@@ -122,7 +121,7 @@ class XLogFileWriter {
         .where(
           (entity) =>
               entity is File &&
-              p.basename(entity.path).startsWith('${prefix}_'),
+              XLogPath.basename(entity.path).startsWith('${prefix}_'),
         )
         .cast<File>()
         .toList();
@@ -244,7 +243,7 @@ class _ReusableFile {
   final DateTime startedAt;
 
   static _ReusableFile? fromFile(File file, String prefix) {
-    final name = p.basename(file.path);
+    final name = XLogPath.basename(file.path);
     final match = RegExp(
       '^${RegExp.escape(prefix)}_(\\d{14})(\\d{6})?\\.txt\$',
     ).firstMatch(name);

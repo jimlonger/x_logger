@@ -1,11 +1,8 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
-import 'package:logger/logger.dart' as logger;
-
-import 'x_dio_logger.dart';
 import 'x_log_file_writer.dart';
 import 'x_log_formatter.dart';
+import 'x_logger_engine.dart' as logger;
 import 'x_logger_config.dart';
 
 final XLoggerFacade xlog = XLoggerFacade._();
@@ -85,12 +82,6 @@ class XLoggerFacade {
     ).logFolderPath();
   }
 
-  Interceptor dioInterceptor() => XLogDioInterceptor(this, _config);
-
-  void attachDio(Dio dio) {
-    dio.interceptors.add(dioInterceptor());
-  }
-
   void t(Object? message, {String? tag, String? suffix}) {
     _log(logger.Level.trace, message, tag: tag, suffix: suffix);
   }
@@ -162,31 +153,6 @@ class XLoggerFacade {
   void iLazy(Object? Function() messageBuilder, {String? tag, String? suffix}) {
     if (!_config.enabled) return;
     i(messageBuilder(), tag: tag, suffix: suffix);
-  }
-
-  void logNetworkRequest(String message) {
-    _log(
-      logger.Level.info,
-      message,
-      suffix: 'dio',
-      suppressCallerStack: true,
-      fileEntryDivider: true,
-    );
-  }
-
-  void logNetworkResponse(
-    String message, {
-    Object? error,
-    StackTrace? stackTrace,
-  }) {
-    _log(
-      error == null ? logger.Level.info : logger.Level.error,
-      message,
-      suffix: 'dio',
-      suppressCallerStack: true,
-      suppressPrinterError: error != null,
-      fileEntryDivider: true,
-    );
   }
 
   void _log(

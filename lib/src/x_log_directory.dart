@@ -1,10 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'x_log_path.dart';
 import 'x_logger_config.dart';
 
 class XLogDirectory {
@@ -31,26 +30,22 @@ class XLogDirectory {
     if (configured != null && configured.isNotEmpty) {
       return _sanitizeSegment(configured);
     }
-    try {
-      final info = await PackageInfo.fromPlatform();
-      final value = info.packageName.trim().isNotEmpty
-          ? info.packageName
-          : info.appName;
-      return _sanitizeSegment(value);
-    } catch (_) {
-      return _sanitizeSegment(
-        Platform.resolvedExecutable.isNotEmpty
-            ? p.basenameWithoutExtension(Platform.resolvedExecutable)
-            : 'app',
-      );
-    }
+    final executable = Platform.resolvedExecutable;
+    return _sanitizeSegment(
+      executable.isNotEmpty
+          ? XLogPath.basenameWithoutExtension(executable)
+          : 'app',
+    );
   }
 
   Future<Directory> _directoryFromConfiguredValue(String value) async {
-    final dir = p.isAbsolute(value)
+    final dir = XLogPath.isAbsolute(value)
         ? Directory(value)
         : Directory(
-            p.join((await getApplicationDocumentsDirectory()).path, value),
+            XLogPath.join(
+              (await getApplicationDocumentsDirectory()).path,
+              value,
+            ),
           );
     if (!await dir.exists()) {
       await dir.create(recursive: true);

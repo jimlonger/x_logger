@@ -1,9 +1,8 @@
 import 'dart:io';
 
-import 'package:path/path.dart' as p;
-
 import 'x_log_directory.dart';
 import 'x_log_file.dart';
+import 'x_log_path.dart';
 import 'x_logger_config.dart';
 
 class XLogExportService {
@@ -22,7 +21,7 @@ class XLogExportService {
     final grouped = <String, List<File>>{};
 
     for (final file in files) {
-      final name = p.basename(file.path);
+      final name = XLogPath.basename(file.path);
       if (!name.endsWith('.txt')) continue;
       final typeKey = _typeKeyForFileName(name);
       if (typeKey == null) continue;

@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:x_logger_plus/x_logger_plus.dart';
 
@@ -37,8 +36,6 @@ class _LogTestPageState extends State<LogTestPage> {
   String _status = 'Ready';
   int _sequence = 0;
   final List<String> _events = [];
-  Dio? _dio;
-  bool _isRequesting = false;
 
   @override
   void initState() {
@@ -48,60 +45,10 @@ class _LogTestPageState extends State<LogTestPage> {
 
   void _initLogger() {
     XLogger.init(XLoggerConfig(enabled: true, fileEnabled: true));
-    _dio = Dio(
-      BaseOptions(
-        baseUrl: 'https://jsonplaceholder.typicode.com',
-        headers: const {
-          'Accept': 'application/json',
-          'Accept-Encoding': 'gzip',
-          'Accept-Language': 'zh-CN,zh;q=0.9',
-          'User-Agent': 'x_logger_plus-example/1.0',
-          'X-XLogger-Example': 'dio-request-check',
-        },
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
-      ),
-    );
-    xlog.attachDio(_dio!);
     setState(() {
       _status = 'Initialized: ${_rollingMinutes.round()} minute rolling window';
       _events.insert(0, 'XLogger.init');
     });
-  }
-
-  Future<void> _sendDioRequest() async {
-    final dio = _dio;
-    if (dio == null || _isRequesting) return;
-
-    setState(() {
-      _isRequesting = true;
-      _status = '正在检测 Dio 请求';
-    });
-
-    try {
-      final response = await dio.get<dynamic>(
-        '/posts/1',
-        queryParameters: const {'source': 'x_logger_plus'},
-      );
-      if (!mounted) return;
-      setState(() {
-        _status = 'Dio 请求完成：${response.statusCode}';
-        _events.insert(
-          0,
-          'Dio ${response.requestOptions.method} -> ${response.statusCode}',
-        );
-      });
-    } on DioException catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _status = 'Dio 请求失败：${error.type}';
-        _events.insert(0, 'Dio error -> ${error.type}');
-      });
-    } finally {
-      if (mounted) {
-        setState(() => _isRequesting = false);
-      }
-    }
   }
 
   void _writeLog({required String suffix}) {
@@ -180,12 +127,6 @@ class _LogTestPageState extends State<LogTestPage> {
               onPressed: _resolveFolder,
               icon: const Icon(Icons.folder_open_outlined),
               label: const Text('获取日志目录'),
-            ),
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: _isRequesting ? null : _sendDioRequest,
-              icon: const Icon(Icons.http),
-              label: const Text('检测 Dio 请求'),
             ),
             const SizedBox(height: 24),
             Text('当前状态', style: theme.textTheme.titleMedium),
